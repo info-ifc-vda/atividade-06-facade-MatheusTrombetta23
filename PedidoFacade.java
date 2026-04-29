@@ -12,20 +12,16 @@ import sistemas.PagamentoService;
 
 public class PedidoFacade {
 
-    // Os subsistemas são instanciados aqui e nunca expostos ao cliente
+    
     private final EstoqueService     estoque     = new EstoqueService();
     private final PagamentoService   pagamento   = new PagamentoService();
     private final FreteService       frete       = new FreteService();
     private final NotificacaoService notificacao = new NotificacaoService();
 
-    // Registro interno de pedidos finalizados: transacaoId -> resumo de status
+    
     private final Map<String, String> registroPedidos = new HashMap<>();
 
-    // -------------------------------------------------------------------------
-    // Método principal da Facade
-    // -------------------------------------------------------------------------
 
-   
     public ResultadoPedido finalizarPedido(Pedido pedido) {
 
         
@@ -76,10 +72,6 @@ public class PedidoFacade {
         return resultado;
     }
 
-    // -------------------------------------------------------------------------
-    // Método auxiliar 1: cancelarPedido
-    // -------------------------------------------------------------------------
-
     
     public ResultadoPedido cancelarPedido(String produtoId, int quantidade,
                                           String transacaoId, String email,
@@ -116,10 +108,6 @@ public class PedidoFacade {
         return resultado;
     }
 
-    // -------------------------------------------------------------------------
-    // Método auxiliar 2: consultarStatus
-    // -------------------------------------------------------------------------
-
     
     public String consultarStatus(String transacaoId) {
         if (transacaoId == null || transacaoId.isBlank()) {
@@ -129,9 +117,6 @@ public class PedidoFacade {
         return (status != null) ? status : "Transaçao nao encontrada: " + transacaoId;
     }
 
-    // -------------------------------------------------------------------------
-    // Helpers privados — nunca expostos ao cliente
-    // -------------------------------------------------------------------------
 
     private ResultadoPedido falha(String motivo) {
         System.out.println("[Facade] Pedido nao finalizado: " + motivo);
